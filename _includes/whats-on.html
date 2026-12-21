@@ -1,0 +1,39 @@
+<!-- What's on: small pop-up. Edit EVENTS below to update it (dates are YYYY-MM-DD). -->
+<aside id="whatsOn" class="whats-on" aria-label="What's on" hidden>
+  <button id="whatsOnClose" class="whats-on-close" aria-label="Close">&times;</button>
+  <div id="whatsOnList"></div>
+  <a href="/#portfolio" id="whatsOnMore" class="whats-on-more">All talks &amp; events &rarr;</a>
+</aside>
+<script>
+  (function () {
+    var EVENTS = [
+      { start: '2026-12-23', end: '2026-12-23', title: 'Invited talk: IIST Space Economy programme', detail: 'When Gravity Shifts, So Do Our Decisions' },
+      { start: '2027-01-20', end: '2027-01-22', title: "NASA HRP Investigators' Workshop 2027", detail: 'Research talk on cognitive flexibility · Galveston, Texas' }
+    ];
+    var box = document.getElementById('whatsOn');
+    var list = document.getElementById('whatsOnList');
+    try { if (sessionStorage.getItem('kmWhatsOnClosed') === '1') return; } catch (e) {}
+    var d = new Date();
+    var pad = function (n) { return (n < 10 ? '0' : '') + n; };
+    var today = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    var fmt = function (s) { return new Date(s + 'T12:00:00').toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' }); };
+    var items = [];
+    EVENTS.forEach(function (e) { if (e.start <= today && today <= e.end) items.push(['Happening today', e]); });
+    EVENTS.filter(function (e) { return e.start > today; })
+      .sort(function (a, b) { return a.start < b.start ? -1 : 1; })
+      .slice(0, Math.max(0, 2 - items.length))
+      .forEach(function (e) { items.push(['Coming up · ' + fmt(e.start), e]); });
+    if (!items.length) return;
+    items.forEach(function (it) {
+      var div = document.createElement('div'); div.className = 'whats-on-item';
+      var a = document.createElement('p'); a.className = 'whats-on-label'; a.textContent = it[0];
+      var b = document.createElement('p'); b.className = 'whats-on-title'; b.textContent = it[1].title;
+      var c = document.createElement('p'); c.className = 'whats-on-detail'; c.textContent = it[1].detail;
+      div.appendChild(a); div.appendChild(b); div.appendChild(c); list.appendChild(div);
+    });
+    setTimeout(function () { box.hidden = false; }, 1200);
+    var close = function () { box.hidden = true; try { sessionStorage.setItem('kmWhatsOnClosed', '1'); } catch (e) {} };
+    document.getElementById('whatsOnClose').addEventListener('click', close);
+    document.getElementById('whatsOnMore').addEventListener('click', close);
+  })();
+</script>
