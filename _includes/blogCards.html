@@ -1,9 +1,4 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Latest Blogs</title>
+
   <style>
     /* Parent container to center both blog cards and button */
     .center-container {
@@ -91,8 +86,15 @@
       }
     }
   </style>
-</head>
-<body>
+<section id="blogs">
+  <div class="container">
+    <div class="row">
+      <div class="col-lg-12 text-center">
+        <h2 class="section-heading">Latest Blogs</h2>
+        <hr class="primary">
+      </div>
+    </div>
+  </div>
 
   <!-- Parent container to center both blog cards and button -->
   <div class="center-container">
@@ -149,9 +151,8 @@
 
     // Add functionality to the "View All Blogs" button
     document.getElementById('view-all-blogs').onclick = function() {
-      window.location.href = "blogs/blogs.html"; // Change this path if your blogs page is located elsewhere
+      window.location.href = "/blogs/blogs.html"; // Change this path if your blogs page is located elsewhere
     };
   </script>
 
-</body>
-</html>
+</section>
